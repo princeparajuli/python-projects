@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prince's Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF007F;  /* Bright Pink */
+            --secondary-color: #FF6F61; /* Coral */
+            --accent-color: #FFD700;    /* Gold */
+            --text-color: #ffffff;       /* White */
+            --background-gradient: linear-gradient(135deg, #FF3F20, #FF9A00); /* Vibrant Gradient */
+            --highlight-color: #00FF00;  /* Bright Green */
+            --dark-background: rgba(0, 0, 0, 0.9);
+            --border-radius: 15px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease; /* Smooth transitions for hover effects */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-gradient);
+            color: var(--text-color);
+            text-align: center;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: var(--dark-background);
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+
+        .welcome-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: var(--accent-color);
+            animation: bounce 1.5s infinite;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: var(--highlight-color);
+            margin-top: 20px;
+        }
+
+        .loader {
+            margin-top: 20px;
+            border: 8px solid var(--accent-color);
+            border-top: 8px solid var(--text-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        .profile-pic {
+            width: 120px;  /* Adjusted size */
+            height: 120px; /* Adjusted size */
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            margin: 20px 0;
+            animation: fadeIn 1s ease-in-out; /* Fade-in effect for the profile picture */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        header {
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            font-size: 4rem;
+            color: var(--accent-color);
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info, .suggestion-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            resize: none;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .fancy-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            position: relative; /* For pseudo-elements */
+            overflow: hidden; /* To contain the pseudo-elements */
+            transition: color 0.4s; /* Smooth color change */
+        }
+
+        .fancy-btn:hover {
+            color: var(--text-color); /* Change text color on hover */
+            background: var(--highlight-color); /* Change background on hover */
+        }
+        button {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .fancy-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            position: relative; /* For pseudo-elements */
+            overflow: hidden; /* To contain the pseudo-elements */
+            transition: color 0.4s; /* Smooth color change */
+        }
+
+        .fancy-btn:hover {
+            color: var(--text-color); /* Change text color on hover */
+            background: var(--highlight-color); /* Change background on hover */
+        }
+
+        /* Suggestions Display */
+        .suggestions-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: left;
+            color: var(--text-color);
+        }
+
+        .suggestions-display h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .suggestions-display ul {
+            list-style-type: none;
+            padding: 0;
+            font-size: 1rem;
+        }
+
+        .suggestions-display li {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            position: relative; /* For pseudo-element animations */
+            overflow: hidden; /* To contain the pseudo-elements */
+        }
+
+        .suggestions-display li:hover {
+            background: rgba(255, 255, 255, 0.3); /* Change background on hover */
+            transform: translateY(-2px); /* Slightly lift on hover */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="welcome-container" id="welcome">
+        <img src="https://i.ibb.co/vYrTfQQ/IMG-1120.jpg" alt="Profile Picture" class="profile-pic"> <!-- Your photo -->
+        <h1 class="welcome-title">👻 Welcome to My Page! 👻</h1>
+        <p class="welcome-subtitle">Get ready to explore my world!!</p>
+        <div class="loader"></div>
+    </div>
+
+    <header id="main-content" style="display: none;">
+        <h1>Prince</h1>
+        <p>Python Backend & DSA Developer | Exploring Frontend | Business Mindset</p>
+    </header>
+
+    <section id="content" style="display: none;">
+        <h2>About Me</h2>
+        <p>
+            Hi, I'm Prince! A passionate <strong>Python Backend Developer</strong> who thrives on solving complex problems with Data Structures and Algorithms (DSA). I love tackling challenges, whether it's building scalable backend systems or creating innovative algorithms. Currently, I'm also exploring the world of <strong>Frontend Development</strong> and blending my technical skills with a strong business mindset to craft user-focused solutions.
+        </p>
+        
+        <div class="contact-info">
+            <h3>Contact Me</h3>
+            <p>📧 Email: <a href="mailto:pricneparajuli@gmail.com">pricneparajuli@gmail.com</a></p>
+            <p>📱 Phone: +977 9869935123</p>
+            <p>🌐 LinkedIn: <a href="https://linkedin.com/in/prince-parajuli-990093334" target="_blank">linkedin.com/in/princeparajuli</a></p>
+        </div>
+
+        <div class="like-section">
+            <span class="like-button" id="likeButton">👍</span>
+            <div class="like-counter" id="likeCounter">Likes: 0</div>
+        </div>
+
+        <div class="projects-info">
+            <h2>My Projects</h2>
+            <p>
+                Interested in viewing my projects? Visit my <a href="https://linkedin.com/in/prince-parajuli-990093334" target="_blank">LinkedIn profile</a> 
+                or feel free to <a href="mailto:pricneparajuli@gmail.com">directly message me</a>. 
+                Due to personal reasons, I am unable to display my project code here directly. Thank you for understanding!
+            </p>
+        </div>
+        
+        <div class="suggestion-box">
+            <div class="suggestion-header">
+                <h2>Have Suggestions for Me?</h2>
+                <p>Share your thoughts or feedback below!</p>
+            </div>
+            <form id="suggestion-form">
+                <textarea id="suggestion-text" placeholder="Write your suggestion here..." required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="thank-you" class="hidden">Thank you for your suggestion!</div>
+        </div>
+        
+        <div id="suggestions-display" class="suggestions-display">
+            <h3>Suggestions</h3>
+            <ul id="suggestion-list"></ul>
+        </div>
+        
+        <h2>IOE Hostel Predictor</h2>
+        <p>Check your chances of getting a hostel at IOE! Click below to visit the IOE Hostel Predictor:</p>
+        <a href="https://dainty-semifreddo-63c53f.netlify.app" target="_blank" class="fancy-btn">View IOE MEME GENERATOR</a>
+        <h2>IOE MEME GENERATOR</h2>
+        <p>Check Better meme generation experience :</p>
+        <a href="https://dynamic-conkies-ee864f.netlify.app/" target="_blank" class="fancy-btn">View IOE MEME GENERATOR</a>
+        
+    </section>
+
+    <audio id="welcomeSound" src="https://www.soundjay.com/button/sounds/button-3.mp3" preload="auto"></audio>
+    <audio id="scarySound" src="https://www.soundjay.com/misc/sounds/creepy-voice-1.mp3" preload="auto"></audio>
+
+    <script>
+        window.onload = function() {
+            document.getElementById('welcomeSound').play();
+            document.getElementById('scarySound').play();
+
+            // Show main content after 3 seconds
+            setTimeout(() => {
+                document.getElementById('welcome').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('content').style.display = 'block';
+            }, 3000); // Reduced time for transition
+        };
+
+        const form = document.getElementById('suggestion-form');
+        const suggestionText = document.getElementById('suggestion-text');
+        const suggestionList = document.getElementById('suggestion-list');
+        const thankYouMessage = document.getElementById('thank-you');
+        const likeButton = document.getElementById('likeButton');
+        const likeCounter = document.getElementById('likeCounter');
+        
+        let likeCount = 0;
+
+        // Load suggestions from localStorage
+        const savedSuggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+        savedSuggestions.forEach(suggestion => addSuggestionToDOM(suggestion));
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const suggestion = suggestionText.value.trim();
+            if (suggestion) {
+                addSuggestionToDOM(suggestion);
+                saveSuggestion(suggestion);
+                suggestionText.value = ''; // Clear the textarea
+                thankYouMessage.classList.remove('hidden'); // Show thank you message
+                setTimeout(() => thankYouMessage.classList.add('hidden'), 2000);
+            }
+        });
+
+        likeButton.addEventListener('click', () => {
+            likeCount++;
+            likeCounter.textContent = `Likes: ${likeCount}`;
+        });
+
+        function addSuggestionToDOM(suggestion) {
+            const li = document.createElement('li');
+            li.textContent = suggestion;
+            suggestionList.appendChild(li);
+        }
+
+        function saveSuggestion(suggestion) {
+            savedSuggestions.push(suggestion);
+            localStorage.setItem('suggestions', JSON.stringify(savedSuggestions));
+        }
+    </script>
+</body>
+</html>

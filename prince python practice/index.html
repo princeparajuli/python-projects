@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Eligibility Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+            background-color: #f4f4f9;
+        }
+
+        /* Scrolling Text */
+        .scrolling-text {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            text-align: center;
+            animation: scrolling 10s linear infinite;
+        }
+
+        @keyframes scrolling {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        input, select, button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scrolling Text -->
+    <div class="scrolling-text">
+        Developed by Prince Parajuli (081BCE).
+    </div>
+<br><br>
+    <!-- Form Content -->
+    <h1>Hostel Eligibility Predictor</h1>
+    
+    <form id="eligibilityForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="entrance_score">Entrance Score:</label>
+        <input type="number" id="entrance_score" name="entrance_score" step="0.01" required>
+
+        <label for="citizenship_district">Citizenship District:</label>
+        <input type="text" id="citizenship_district" name="citizenship_district" required>
+
+        <label for="gov_school">Are you from a government school (up to class-10)?</label>
+        <select id="gov_school" name="gov_school" required>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label for="plus_two">Did you complete +2 education outside Kathmandu Valley?</label>
+        <select id="plus_two" name="plus_two" required>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label for="faculty">Select your Faculty:</label>
+        <select id="faculty" name="faculty" required>
+            <option value="electrical">Electrical</option>
+            <option value="computer">Computer and Electronics</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="civil">Civil</option>
+        </select>
+
+        <button type="button" onclick="calculateEligibility()">Submit</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        function calculateEligibility() {
+            const name = document.getElementById("name").value;
+            const entranceScore = parseFloat(document.getElementById("entrance_score").value);
+            const citizenshipDistrict = document.getElementById("citizenship_district").value.trim().toLowerCase();
+            const isGovSchool = document.getElementById("gov_school").value === "yes";
+            const didPlusTwoOutside = document.getElementById("plus_two").value === "yes";
+            const faculty = document.getElementById("faculty").value;
+
+            const specialDistricts = [
+                "darchula", "bajhang", "bajura", "humla", "jumla", "mugu", "kalikot", "dolpa", 
+                "mustang", "manang", "solukhumbu", "sankhuwasabha", "khotang", "bhojpur", "achham", 
+                "dailekh", "jajarkot", "rukum", "okhaldhunga", "myagdi", "terathum", "ramechaap"
+            ];
+            
+            let totalScore = entranceScore;
+
+            // Citizenship district logic
+            if (citizenshipDistrict === "kathmandu") {
+                totalScore += 25;
+            } else if (citizenshipDistrict === "bhaktapur" || citizenshipDistrict === "lalitpur") {
+                totalScore += 20;
+            } else if (specialDistricts.includes(citizenshipDistrict)) {
+                totalScore += 90;
+            } else {
+                totalScore += 60; // Default for districts not in the list
+            }
+
+            // Government school logic
+            if (isGovSchool) {
+                totalScore += 5;
+            }
+
+            // +2 Education Outside Valley Logic
+            if (didPlusTwoOutside) {
+                totalScore += 5;
+            }
+
+            // Faculty-based cutoff
+            let cutoff;
+            let facultyMessage = "";
+            switch (faculty) {
+                case "electrical":
+                    cutoff = 160;
+                    facultyMessage = "Electrical Engineering";
+                    break;
+                case "computer":
+                    cutoff = 165;
+                    facultyMessage = "Computer and Electronics Engineering (Approx)";
+                    break;
+                case "mechanical":
+                    cutoff = 165;
+                    facultyMessage = "Mechanical Engineering";
+                    break;
+                case "civil":
+                    cutoff = 172;
+                    facultyMessage = "Civil Engineering";
+                    break;
+                default:
+                    cutoff = 0;
+            }
+
+            const result = document.getElementById("result");
+            if (totalScore >= cutoff) {
+                result.innerHTML = `<p>Congratulations, ${name}! You are eligible for ${facultyMessage}. Your total score is ${totalScore}.</p>`;
+            } else {
+                result.innerHTML = `<p>Sorry, ${name}. You are not eligible for ${facultyMessage}. Your total score is ${totalScore}, and the cutoff is ${cutoff}.</p>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
